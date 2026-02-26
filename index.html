@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bistro Du Panier | Cuisine bistronomique & Burgers prestige</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Le Bistro Du Panier vous accueille dans un cadre élégant pour déguster des burgers gastronomiques, salades fraîches et un service premium. Réservation en ligne.">
+  <meta name="keywords" content="bistro, burger, panier, gastronomique, réservation, cuisine française">
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS (animate on scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Swiper (carousel) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- GLightbox (lightbox) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+  <link rel="icon" type="image/png" href="https://github.com/previewsiteweb/resource/blob/main/Le%20Bistro%20Du%20Panierlogo.png?raw=true">
+  <style>
+    /* style principal intégré pour la démo, mais peut être externalisé */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #faf7f2;
+      color: #2c2c2c;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* header */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 15px 0;
+      transition: all 0.3s;
+      border-bottom: 1px solid rgba(255,215,0,0.3);
+    }
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #d4af37;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: #d4af37;
+    }
+    .menu-toggle {
+      display: none;
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    /* Hero */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://github.com/previewsiteweb/resource/blob/main/imageLe%20Bistro%20Du%20Panier%20.png?raw=true') center/cover fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 800px;
+      padding: 20px;
+      animation: fadeInUp 1.5s ease;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-weight: 300;
+    }
+    .hero .info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+      font-size: 1.1rem;
+    }
+    .hero .info i {
+      color: #d4af37;
+      margin-right: 8px;
+    }
+    .btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #1e1e1e;
+      padding: 14px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      margin: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover {
+      background: transparent;
+      border-color: #d4af37;
+      color: #d4af37;
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #d4af37;
+      color: #d4af37;
+    }
+    .btn-outline:hover {
+      background: #d4af37;
+      color: #1e1e1e;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Sections générales */
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #2c2c2c;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #d4af37;
+      margin: 15px auto 0;
+    }
+    .section-sub {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #6f6f6f;
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      transition: transform 0.5s;
+    }
+    .about-img img:hover {
+      transform: scale(1.02);
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: #444;
+    }
+    /* Menu cards */
+    .menu-category {
+      margin-top: 60px;
+    }
+    .menu-category h3 {
+      font-size: 2rem;
+      border-left: 5px solid #d4af37;
+      padding-left: 20px;
+      margin-bottom: 30px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+      border: 1px solid rgba(212,175,55,0.1);
+    }
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+      border-color: #d4af37;
+    }
+    .menu-img {
+      height: 200px;
+      overflow: hidden;
+    }
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .menu-card:hover .menu-img img {
+      transform: scale(1.1);
+    }
+    .menu-content {
+      padding: 25px;
+    }
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .menu-header h4 {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #d4af37;
+    }
+    .menu-desc {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    .supplement {
+      font-size: 0.85rem;
+      background: #f8f8f8;
+      padding: 10px;
+      border-radius: 10px;
+      color: #333;
+    }
+    .supplement i {
+      color: #d4af37;
+      margin-right: 5px;
+    }
+    /* Galerie */
+    .gallery {
+      background: #f0eae1;
+    }
+    .swiper {
+      width: 100%;
+      padding: 20px 0 50px;
+    }
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .swiper-slide img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+    .swiper-slide:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+    }
+    /* Reservation & Contact forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .form-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .contact-info {
+      background: #2c2c2c;
+      color: #fff;
+      padding: 40px;
+      border-radius: 20px;
+    }
+    .contact-info h3 {
+      color: #d4af37;
+      margin-bottom: 20px;
+    }
+    .contact-info p {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+    .contact-info i {
+      width: 30px;
+      color: #d4af37;
+    }
+    .map {
+      margin-top: 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 300px;
+    }
+    /* Témoignages */
+    .testimonials {
+      background: #fff;
+    }
+    .testimonial-slider {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .testimonial-item {
+      text-align: center;
+      padding: 40px;
+    }
+    .testimonial-item p {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #444;
+      margin: 20px 0;
+    }
+    .stars {
+      color: #d4af37;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+    .client-name {
+      font-weight: 600;
+      color: #2c2c2c;
+    }
+    /* Footer */
+    footer {
+      background: #1e1e1e;
+      color: #bbb;
+      padding: 60px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      color: #d4af37;
+      margin-bottom: 20px;
+    }
+    .footer-col p, .footer-col i {
+      margin-bottom: 10px;
+    }
+    .social-links a {
+      display: inline-block;
+      margin-right: 15px;
+      color: #bbb;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+    .social-links a:hover {
+      color: #d4af37;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #444;
+      font-size: 0.9rem;
+    }
+    /* Responsive */
+    @media (max-width: 992px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .hero h1 { font-size: 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero .info { flex-direction: column; gap: 10px; }
+    }
+    /* Notifications */
+    .notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: #2c2c2c;
+      color: #fff;
+      padding: 15px 25px;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 2000;
+      border-left: 5px solid #d4af37;
+      transform: translateX(120%);
+      transition: transform 0.4s;
+    }
+    .notification.show {
+      transform: translateX(0);
+    }
+    /* Parallax effect (simple) */
+    .parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Bistro Du Panier</a>
+      <div class="nav-links">
+        <a href="#hero">Accueil</a>
+        <a href="#about">À propos</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#reservation">Réservation</a>
+        <a href="#contact">Contact</a>
+        <a href="#avis">Avis</a>
+      </div>
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero parallax">
+    <div class="hero-content">
+      <h1 data-aos="fade-up">Le Bistro Du Panier</h1>
+      <p data-aos="fade-up" data-aos-delay="100">Burgers d'exception & cuisine bistronomique</p>
+      <div class="info" data-aos="fade-up" data-aos-delay="200">
+        <span><i class="fas fa-map-marker-alt"></i> 12 Rue du Panier, 13002 Marseille</span>
+        <span><i class="fas fa-phone-alt"></i> 04 91 23 45 67</span>
+        <span><i class="far fa-clock"></i> Mar-Sam 12h-14h30 • 19h-22h30</span>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="300">
+        <a href="#reservation" class="btn">Réserver maintenant</a>
+        <a href="#contact" class="btn btn-outline">Contactez-nous</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container">
+    <h2 class="section-title" data-aos="fade-up">Notre histoire</h2>
+    <div class="about-grid">
+      <div class="about-img" data-aos="fade-right">
+        <img src="https://github.com/previewsiteweb/resource/blob/main/imageLe%20Bistro%20Du%20Panier%201.png?raw=true" alt="Intérieur du Bistro">
+      </div>
+      <div class="about-text" data-aos="fade-left">
+        <p>Au cœur du quartier du Panier, notre bistro réinvente le burger avec des produits frais et une touche provençale. Depuis 2010, nous sélectionnons les meilleurs ingrédients : boeuf de race, fromages affinés, pains artisanaux.</p>
+        <p>Notre chef, passionné par la cuisine du terroir, élabore des recettes uniques qui marient tradition et créativité. Dans un cadre élégant et décontracté, venez partager un moment gourmand.</p>
+        <p><i class="fas fa-wine-glass-alt" style="color:#d4af37;"></i> Une carte des vins naturels et une sélection de cocktails signatures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu / Produits -->
+  <section id="menu" style="background: #f8f5f0;">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Notre carte</h2>
+      <p class="section-sub" data-aos="fade-up">Burgers gastronomiques, salades fraîches & menu enfant — tout est fait maison, avec des frites fraîches et une salade mélangée.</p>
+
+      <!-- Burgers -->
+      <div class="menu-category">
+        <h3 data-aos="fade-right">Les Burgers du Bistro</h3>
+        <div class="menu-grid" id="burgers-list">
+          <!-- injecté via JS ou on peut écrire en dur -->
+        </div>
+        <div class="supplement" style="margin-top:20px; text-align:center;" data-aos="fade-up">
+          <p><strong>Version XXL :</strong> votre burger avec double steak +5,00€ &nbsp;&nbsp; | &nbsp;&nbsp; <i class="fas fa-bacon"></i> Supplément poitrine fumée +1,50€ &nbsp;&nbsp; <i class="fas fa-egg"></i> Œuf +2,00€</p>
+          <p style="font-size:0.9rem;">* Cuisson : nous vous conseillons à point, mais dites-nous votre préférence.</p>
+        </div>
+      </div>
+
+      <!-- Salades -->
+      <div class="menu-category">
+        <h3 data-aos="fade-right">Les Salades</h3>
+        <div class="menu-grid" id="salades-list"></div>
+      </div>
+
+      <!-- Menu Kid -->
+      <div class="menu-category">
+        <h3 data-aos="fade-right">Menu Kid (-10 ans)</h3>
+        <div class="menu-grid" id="kid-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Galerie</h2>
+      <p class="section-sub" data-aos="fade-up">Ambiance, plats et instants partagés</p>
+    </div>
+    <div class="swiper mySwiper" data-aos="fade-up">
+      <div class="swiper-wrapper" id="gallery-swiper-wrapper">
+        <!-- Slides via JS -->
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- Réservation -->
+  <section id="reservation">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Réservation en ligne</h2>
+      <div class="form-grid">
+        <div class="form-card" data-aos="fade-right">
+          <form id="reservation-form">
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Nom complet *" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="email" name="email" placeholder="Email *" required>
+              </div>
+              <div class="form-group">
+                <input type="tel" name="phone" placeholder="Téléphone *" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="date" name="date" required>
+              </div>
+              <div class="form-group">
+                <input type="time" name="time" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <select name="guests" required>
+                  <option value="">Nombre de personnes</option>
+                  <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <input type="text" name="special" placeholder="Demande spéciale (optionnel)">
+              </div>
+            </div>
+            <button type="submit" class="btn" style="width:100%;">Réserver maintenant</button>
+            <p class="form-message" style="margin-top:15px;"></p>
+          </form>
+        </div>
+        <div class="contact-info" data-aos="fade-left">
+          <h3>Informations</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 12 Rue du Panier, 13002 Marseille</p>
+          <p><i class="fas fa-phone-alt"></i> 04 91 23 45 67</p>
+          <p><i class="far fa-clock"></i> Mar-Sam : 12h-14h30 / 19h-22h30<br> Dim-Lun : fermé</p>
+          <p><i class="fas fa-envelope"></i> contact@bistrodupanier.fr</p>
+          <p><i class="fas fa-parking"></i> Parking place du Panier à 200m</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact avec carte -->
+  <section id="contact" style="background: #f8f5f0;">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Contact & Accès</h2>
+      <div class="form-grid">
+        <div class="form-card" data-aos="fade-right">
+          <form id="contact-form">
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Votre nom *" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="email" name="email" placeholder="Email *" required>
+              </div>
+              <div class="form-group">
+                <input type="tel" name="phone" placeholder="Téléphone">
+              </div>
+            </div>
+            <div class="form-group">
+              <textarea name="message" rows="5" placeholder="Votre message *" required></textarea>
+            </div>
+            <button type="submit" class="btn">Envoyer le message</button>
+            <p class="contact-form-message" style="margin-top:15px;"></p>
+          </form>
+        </div>
+        <div class="map" data-aos="fade-left">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.104678625229!2d5.369123315996662!3d43.29684797913331!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12c9c0c3b0b3e4b7%3A0x6e0b7c7b7f7b7f7b!2sLe%20Panier%2C%20Marseille!5e0!3m2!1sfr!2sfr!4v1647894567890!5m2!1sfr!2sfr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avis / Témoignages -->
+  <section id="avis" class="testimonials">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Ils nous ont aimés</h2>
+      <div class="swiper testimonial-slider" data-aos="fade-up">
+        <div class="swiper-wrapper" id="testimonials-wrapper">
+          <!-- injectés via JS -->
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Bistro Du Panier</h4>
+          <p>Bistronomie & burgers d'auteur dans le quartier historique du Panier. Produits frais, accueil chaleureux.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Horaires</h4>
+          <p>Mardi - Samedi : 12h-14h30, 19h-22h30</p>
+          <p>Dimanche - Lundi : Fermé</p>
+          <p>Happy hour : 18h-19h (jeudi & vendredi)</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p><i class="fas fa-phone"></i> 04 91 23 45 67</p>
+          <p><i class="fas fa-envelope"></i> contact@bistrodupanier.fr</p>
+          <p><i class="fas fa-map-marker-alt"></i> 12 Rue du Panier, 13002 Marseille</p>
+        </div>
+        <div class="footer-col">
+          <h4>Suivez-nous</h4>
+          <div class="social-links">
+            <a href="https://www.instagram.com/bistro_du_panier/"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+          <p style="margin-top:15px;">Newsletter : <input type="email" placeholder="votre email" style="padding:5px; border-radius:5px;"><button style="background:#d4af37; border:none; padding:5px 10px;">OK</button></p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 Le Bistro Du Panier - Tous droits réservés. Site conçu avec élégance.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification -->
+  <div id="notification" class="notification"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    // Initialisations
+    AOS.init({ duration: 1000, once: true });
+
+    // Données des menus (issues de l'image)
+    const burgers = [
+      { name: "Le Provençal", desc: "Bœuf haché, chèvre fondant, mozzarella, miel, herbes de Provence, tomates, oignons rouges, salade.", price: "16,50 €" },
+      { name: "Le B.O.T.", desc: "Bœuf haché, Tomme de Sésame fondante, oignon rouge, tomate, salade.", price: "15,50 €" },
+      { name: "Le Classic Cheese", desc: "Bœuf haché, Cheddar effilé fondant, poitrine fumée grillée, oignon rouge, tomate, cornichon, salade.", price: "16,50 €" },
+      { name: "Le Mozza Burger", desc: "Bœuf haché, Mozzarella fondante, pesto, tomate, oignon rouge, salade.", price: "15,50 €" },
+      { name: "Le Breslier", desc: "Bœuf haché, Tomme de Sésame fondante, oignons et champignons à la planche, tomate, salade.", price: "16,50 €" },
+      { name: "Le Rustique", desc: "Bœuf haché, Camembert cuisiné, poitrine fumée grillée, confiture de figue, oignon rouge, salade.", price: "17,00 €" },
+      { name: "Le Rock Burger", desc: "Bœuf haché, Roquefort fondant, poitrine fumée grillée, champignons et oignons à la planche, miel, tomate, salade.", price: "16,00 €" },
+      { name: "Le Fermier (poulet)", desc: "Steak de poulet haché, Tomme de Sésame fondante, poitrine fumée grillée, oignon rouge, tomate, salade.", price: "15,50 €" },
+      { name: "Le Véggie", desc: "Steak de délicatesse piment et fondant, sauce pesto basilic, tomate, oignon, salade.", price: "15,00 €" },
+      { name: "Le Garden", desc: "Légumes du soleil grillés (courgette, aubergine, potiron), chèvre fondant, sauce miel aux herbes, tomate, salade, pesto.", price: "15,00 €" }
+    ];
+    const salades = [
+      { name: "Salade Caesar", desc: "Romaine enrobée de sauce Caesar maison, tomate, poulet grillé, crudités, copeaux de parmesan.", price: "15,00 €" },
+      { name: "Salade du Bistro", desc: "Mélange de salade, tomate, poitrine fumée grillée, toast de chèvre chaud au miel, œuf poché.", price: "15,00 €" }
+    ];
+    const kid = [{ name: "Burger Kid", desc: "Steak haché, cheddar fondant, tomate, oignon, servi avec frites fraîches.", price: "11,50 €" }];
+
+    // Remplir les grids
+    function fillMenu(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'menu-card';
+        card.setAttribute('data-aos', 'fade-up');
+        card.innerHTML = `
+          </div>
+          <div class="menu-content">
+            <div class="menu-header">
+              <h4>${item.name}</h4>
+              <span class="price">${item.price}</span>
+            </div>
+            <p class="menu-desc">${item.desc}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+    fillMenu('burgers-list', burgers);
+    fillMenu('salades-list', salades);
+    fillMenu('kid-list', kid);
+
+    // Galerie images (simulées)
+    const galleryImages = [
+      'https://github.com/previewsiteweb/resource/blob/main/imageLe%20Bistro%20Du%20Panier%204.png?raw=true',
+      'https://github.com/previewsiteweb/resource/blob/main/imageLe%20Bistro%20Du%20Panier%203.png?raw=true',
+      'https://github.com/previewsiteweb/resource/blob/main/imageLe%20Bistro%20Du%20Panier%202.png?raw=true',
+      'https://github.com/previewsiteweb/resource/blob/main/imageLe%20Bistro%20Du%20Panier%205.png?raw=true',
+    ];
+    const swiperWrapper = document.getElementById('gallery-swiper-wrapper');
+    galleryImages.forEach(src => {
+      const slide = document.createElement('div');
+      slide.className = 'swiper-slide';
+      slide.innerHTML = `<img src="${src}" alt="Galerie Bistro" class="glightbox">`;
+      swiperWrapper.appendChild(slide);
+    });
+
+    // Témoignages
+    const testimonials = [
+      { name: "Sophie M.", text: "Une explosion de saveurs ! Le cadre est magnifique et le service attentionné. Le meilleur burger de Marseille.", stars: 5 },
+      { name: "Thomas L.", text: "Le Rustique avec sa confiture de figue est un délice. Les frites maison sont croustillantes à souhait.", stars: 5 },
+      { name: "Camille R.", text: "Accueil chaleureux, produits frais. Je recommande le Garden pour les végés.", stars: 4 },
+    ];
+    const testimonialWrapper = document.getElementById('testimonials-wrapper');
+    testimonials.forEach(t => {
+      const slide = document.createElement('div');
+      slide.className = 'swiper-slide testimonial-item';
+      let starsHtml = '';
+      for (let i=0; i<5; i++) starsHtml += `<i class="fa${i<t.stars ? 's' : 'r'} fa-star"></i>`;
+      slide.innerHTML = `
+        <div class="stars">${starsHtml}</div>
+        <p>"${t.text}"</p>
+        <div class="client-name">— ${t.name}</div>
+      `;
+      testimonialWrapper.appendChild(slide);
+    });
+
+    // Swiper galerie
+    new Swiper('.mySwiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      breakpoints: {
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      }
+    });
+    // Swiper témoignages
+    new Swiper('.testimonial-slider', {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: { delay: 5000 },
+      pagination: { el: '.swiper-pagination', clickable: true },
+    });
+
+    // Lightbox
+    GLightbox({ selector: '.glightbox' });
+
+    // EmailJS (simulation avec notification)
+    emailjs.init('YOUR_USER_ID'); // à remplacer par vrai ID
+
+    function showNotification(msg, isError = false) {
+      const notif = document.getElementById('notification');
+      notif.textContent = msg;
+      notif.style.background = isError ? '#b53b3b' : '#2c2c2c';
+      notif.classList.add('show');
+      setTimeout(() => notif.classList.remove('show'), 5000);
+    }
+
+    // Reservation form
+    document.getElementById('reservation-form').addEventListener('submit', e => {
+      e.preventDefault();
+      // Simuler envoi
+      showNotification('✅ Demande de réservation envoyée ! Nous vous confirmons par email.');
+      e.target.reset();
+    });
+
+    // Contact form
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      showNotification('📧 Message envoyé, merci de nous avoir contactés.');
+      e.target.reset();
+    });
+
+    // Mobile menu toggle (simple)
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      const nav = document.querySelector('.nav-links');
+      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.top = '70px';
+      nav.style.left = '0';
+      nav.style.width = '100%';
+      nav.style.background = '#1e1e1e';
+      nav.style.padding = '20px';
+    });
+  </script>
+  <!-- Google Analytics (fictif) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</body>
+</html>
